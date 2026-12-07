@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>MPI · Вариант 14 — руководство и демонстрация</title>
+<meta name="description" content="Учебный сайт по варианту 14: инструкция по сборке и запуску MPI-программ, 36 заданий с кодом, вводом и примером вывода.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">К содержимому</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="В начало">
+      <span class="brand-mark">MPI</span>
+      <span class="brand-text">Вариант 14<small>руководство и демонстрация</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы сайта">
+      <a href="#guide">Инструкция</a>
+      <a href="#tasks">Задания</a>
+      <a href="#variant">Вариант</a>
+      <a class="nav-gh" href="https://github.com/" hidden>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Практикум М. Э. Абрамяна · MPI</p>
+        <h1>Вариант 14:<br><span class="grad">код, запуск, вывод</span></h1>
+        <p class="lead">
+          Все 36 программ варианта — от удвоения числа до графа-звезды.
+          Вводите данные и запускайте настоящие MPI-программы прямо в браузере
+          с локального компьютера.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tasks">Открыть задания</a>
+          <a class="btn btn-ghost" href="#guide">Как запустить</a>
+        </div>
+        <dl class="stats">
+          <div><dt>5</dt><dd>модулей</dd></div>
+          <div><dt>36</dt><dd>программ</dd></div>
+          <div><dt>100</dt><dd>заданий в практикуме</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-terminal" aria-label="Пример работы программы">
+        <div class="term-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">PowerShell — mpiexec</span>
+        </div>
+        <pre class="term-body"><span class="tp">PS C:\...\14\2M&gt;</span> mpiexec -n 4 .\mpibegin24.exe
+<span class="ti">3 1 2 3
+2 7 8
+1 5
+4 10 20 30 40</span>
+<span class="to">[rank 0] received 2 numbers from rank 1: 7 8
+[rank 1] received 3 numbers from rank 0: 1 2 3
+[rank 2] received 4 numbers from rank 3: 10 20 30 40
+[rank 3] received 1 numbers from rank 2: 5</span>
+<span class="tp">PS C:\...\14\2M&gt;</span> <span class="cursor">▌</span></pre>
+        <p class="term-note">Реальный вывод: строки разных процессов могут идти в другом порядке.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Руководство</p>
+        <h2>От установки до первого запуска</h2>
+        <p class="section-sub">Сначала установите нужные программы, затем запустите сайт и выполните MPI-код прямо из карточки задания.</p>
+      </div>
+
+      <h3 class="download-heading">Что скачать</h3>
+      <div class="download-grid">
+        <article class="step download-card">
+          <span class="step-num">A</span>
+          <h3>Python — чтобы запустить сам сайт</h3>
+          <p>Скачайте <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noreferrer">Python для Windows с официального сайта</a> и выберите <b>Windows installer (64-bit)</b>. В установщике включите добавление Python в PATH, если такой пункт показан.</p>
+          <p class="hint">Проверка после установки: откройте PowerShell и выполните <code>python --version</code>.</p>
+        </article>
+
+        <article class="step download-card">
+          <span class="step-num">B</span>
+          <h3>MS-MPI Runtime — чтобы запускать MPI-процессы</h3>
+          <p>На <a href="https://www.microsoft.com/download/details.aspx?id=105289" target="_blank" rel="noreferrer">официальной странице Microsoft MS-MPI</a> скачайте и установите <code>msmpisetup.exe</code>. Он устанавливает <code>mpiexec</code> и службу запуска.</p>
+          <p class="hint">Для уже собранных файлов проекта этого достаточно. Файл SDK с этой страницы отдельно скачивать не нужно.</p>
+        </article>
+
+        <article class="step download-card">
+          <span class="step-num">C</span>
+          <h3>MSYS2 — только если нужно пересобрать код</h3>
+          <p>Скачайте <a href="https://www.msys2.org/" target="_blank" rel="noreferrer">официальный установщик MSYS2</a>, установите в <code>C:\msys64</code> и откройте терминал <b>MSYS2 MINGW64</b>, как настроено в VS Code этого проекта. Выполните:</p>
+          <pre class="snippet"><code>pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-msmpi</code></pre>
+          <p class="hint">Пакет <a href="https://packages.msys2.org/packages/mingw-w64-x86_64-msmpi" target="_blank" rel="noreferrer">MS-MPI для MSYS2 MINGW64</a> добавляет компилятор-обёртку <code>mpicxx</code>. Для запуска сайта и готовых `.exe` MSYS2 не требуется.</p>
+        </article>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">1</span>
+          <h3>Распакуйте проект</h3>
+          <p>Распакуйте папку проекта, например, в <code>C:\mpi\14</code>. Короткий путь латинскими буквами помогает избежать проблем компилятора с кириллицей. В проекте уже лежат готовые программы <code>.exe</code>.</p>
+          <p class="hint">Если файлов `.exe` нет или вы меняли `.cpp`, выполните сборку из PowerShell в папке проекта:</p>
+          <pre class="snippet"><code>Start-Service msmpilaunchsvc
+Set-Service msmpilaunchsvc -StartupType Automatic
+$env:Path = "C:\msys64\mingw64\bin;$env:Path"
+.\build_all.cmd</code></pre>
+          <p class="hint">Первые две команды выполните в PowerShell от имени администратора. Сборку запускайте в обычном PowerShell после установки MSYS2.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-num">2</span>
+          <h3>Запустите сайт</h3>
+          <p>Откройте PowerShell в папке проекта. Самый простой способ: в проводнике откройте эту папку, щёлкните по строке адреса, напишите <code>powershell</code> и нажмите Enter. Затем выполните:</p>
+          <pre class="snippet"><code>python site\server.py</code></pre>
+          <p>Оставьте это окно открытым и перейдите в браузере на <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>.</p>
+        </article>
+
+        <article class="step">
+          <span class="step-num">3</span>
+          <h3>Выполните задание</h3>
+          <p>На сайте нажмите карточку нужного задания → вкладку <b>«Ввод»</b>. В поле уже подставлен пример; можете его изменить и задать число процессов. Нажмите <b>«Запустить программу»</b>, результат появится во вкладке «Вывод».</p>
+          <p class="hint">Остановить сайт можно в окне PowerShell сочетанием <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p>
+        </article>
+      </div>
+
+      <div class="tabs-block">
+        <div class="code-tabs" role="tablist" aria-label="Команды для ОС">
+          <button class="code-tab is-active" data-os="win" role="tab" aria-selected="true">Windows (MS-MPI)</button>
+          <button class="code-tab" data-os="linux" role="tab" aria-selected="false">Linux / WSL</button>
+        </div>
+        <pre class="os-panel is-active" data-panel="win"><code><span class="c"># PowerShell, из папки варианта 14</span>
+.\build_all.cmd
+cd 1M
+mpiexec -n 4 .\mpibegin3.exe
+<span class="c"># 3 ⏎ 2.5 ⏎ -7 ⏎ 0.25 ⏎</span></code></pre>
+        <pre class="os-panel" data-panel="linux"><code><span class="c"># Ubuntu / WSL: sudo apt install mpich</span>
+make
+mpirun --oversubscribe -np 4 ./1M/mpibegin3
+<span class="c"># 3 ⏎ 2.5 ⏎ -7 ⏎ 0.25 ⏎</span></code></pre>
+      </div>
+
+      <div class="callout">
+        <strong>Почему ввод один раз, а не в каждом процессе?</strong>
+        <p><code>mpirun</code>/<code>mpiexec</code> подключает <code>stdin</code> только к процессу 0.
+        Остальные процессы получили бы EOF. Поэтому программы собирают все входные данные
+        в процессе 0 и рассылают их через MPI — в каждом процессе по-прежнему «дано» своё число.</p>
+      </div>
+
+      <div class="errors">
+        <h3>Если что-то пошло не так</h3>
+        <ul class="error-list">
+          <li><code>mpirun не распознан</code> — в MS-MPI лаунчер называется <code>mpiexec</code>.</li>
+          <li><code>Error (5)</code> — служба <code>msmpilaunchsvc</code> остановлена, см. шаг 1.</li>
+          <li><code>cc1plus: ... No such file</code> — кириллица в абсолютном пути; собирайте относительными именами.</li>
+          <li><code>Не удалось запустить процесс терминала</code> — перезапустите VS Code или закройте все терминалы.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TASKS ================= -->
+  <section class="section section-alt" id="tasks">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Каталог</p>
+        <h2>36 заданий с кодом и выводом</h2>
+        <p class="section-sub">Выберите модуль или найдите задание по номеру. В карточке — формулировка,
+           входные данные, исходник, пример вывода и запуск готового MPI-кода.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр по модулю">
+          <button class="chip is-active" data-module="0">Все <span class="chip-count">36</span></button>
+          <button class="chip" data-module="1">1M <span class="chip-count">2</span></button>
+          <button class="chip" data-module="2">2M <span class="chip-count">8</span></button>
+          <button class="chip" data-module="3">3M <span class="chip-count">9</span></button>
+          <button class="chip" data-module="4">4M <span class="chip-count">11</span></button>
+          <button class="chip" data-module="5">5M <span class="chip-count">6</span></button>
+        </div>
+        <label class="search">
+          <span class="visually-hidden">Поиск задания</span>
+          <input id="search" type="search" placeholder="Поиск: 24, Sendrecv, топология…" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="task-grid" id="taskGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= VARIANT ================= -->
+  <section class="section" id="variant">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Вариант 14</p>
+        <h2>Распределение по модулям</h2>
+        <p class="section-sub">В практикуме — 100 заданий; вариант 14 собирается из 36 из них.</p>
+      </div>
+
+      <div class="variant-table">
+        <table>
+          <thead><tr><th>Модуль</th><th>Задания</th><th>Папка</th></tr></thead>
+          <tbody>
+            <tr><td>1. Процессы и ранги</td><td><div class="mini-chips" data-tasks="3,5"></div></td><td><code>1M</code></td></tr>
+            <tr><td>2. Обмен «точка-точка»</td><td><div class="mini-chips" data-tasks="6,12,14,20,23,24,27,28"></div></td><td><code>2M</code></td></tr>
+            <tr><td>3. Редукция и производные типы</td><td><div class="mini-chips" data-tasks="49,55,56,58,60,61,64,67,69"></div></td><td><code>3M</code></td></tr>
+            <tr><td>4. Коллективные операции и коммуникаторы</td><td><div class="mini-chips" data-tasks="31,35,39,42,44,45,71,74,77,78,80"></div></td><td><code>4M</code></td></tr>
+            <tr><td>5. Виртуальные топологии</td><td><div class="mini-chips" data-tasks="84,88,90,94,96,100"></div></td><td><code>5M</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="docs-note">
+        <div>
+          <h3>Документы и исходники</h3>
+          <p>Полные формулировки 100 заданий — в Word-документе; что вводить в каждом задании — в INPUTS.md.</p>
+        </div>
+        <div class="doc-links">
+          <a class="btn btn-ghost" href="../Задания_MPI_практикум.docx">Задания (DOCX)</a>
+          <a class="btn btn-ghost" href="../INPUTS.md">INPUTS.md</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Вариант 14 · MPI · учебный проект</p>
+    <p class="muted">Сайт работает без интернета: откройте <code>site/index.html</code>.</p>
+  </div>
+</footer>
+
+<!-- ================= DIALOG ================= -->
+<dialog id="taskDialog" class="task-dialog" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div class="dlg-title">
+      <span class="chip" id="dlgModule" role="button" tabindex="0" title="Показать задания этого модуля"></span>
+      <h2 id="dlgTitle"></h2>
+    </div>
+    <div class="dlg-actions">
+      <button class="copy-btn" id="dlgMax" type="button" aria-label="Развернуть" title="Развернуть окно">⤢ Развернуть</button>
+      <button class="icon-btn" id="dlgClose" type="button" aria-label="Закрыть">✕</button>
+    </div>
+  </div>
+
+  <div class="run-row">
+    <code id="dlgRun"></code>
+    <button class="copy-btn" id="copyRun" type="button">Копировать</button>
+    <a class="copy-btn" id="dlgDownload" href="#" download>Скачать .cpp</a>
+  </div>
+
+  <div class="dlg-tabs" role="tablist" aria-label="Содержимое задания">
+    <button class="dlg-tab is-active" data-tab="task" role="tab" aria-selected="true">Задание</button>
+    <button class="dlg-tab" data-tab="code" role="tab" aria-selected="false">Код</button>
+    <button class="dlg-tab" data-tab="input" role="tab" aria-selected="false">Ввод</button>
+    <button class="dlg-tab" data-tab="output" role="tab" aria-selected="false">Вывод</button>
+  </div>
+
+  <div class="dlg-panels">
+    <div class="dlg-panel dlg-task is-active" data-panel="task">
+      <div class="dlg-block">
+        <span class="dlg-label">Полная формулировка</span>
+        <p class="dlg-full" id="dlgFull"></p>
+      </div>
+      <div class="dlg-two">
+        <div class="dlg-block">
+          <span class="dlg-label">Что выполняется</span>
+          <p id="dlgWhat"></p>
+        </div>
+        <div class="dlg-block">
+          <span class="dlg-label">Что означает вывод</span>
+          <p id="dlgOut"></p>
+        </div>
+      </div>
+    </div>
+    <pre class="dlg-panel" data-panel="code"><code id="dlgCode"></code></pre>
+    <div class="dlg-panel dlg-input-panel" data-panel="input">
+      <div class="dlg-block">
+        <span class="dlg-label">Пример ввода</span>
+        <pre class="input-example"><code id="dlgInput"></code></pre>
+      </div>
+      <label class="dlg-label" for="dlgExecInput">Данные для запуска (можно изменить)</label>
+      <textarea id="dlgExecInput" spellcheck="false" aria-label="Данные для запуска MPI"></textarea>
+      <div class="execute-controls">
+        <label for="dlgProcesses">Процессы</label>
+        <input id="dlgProcesses" type="number" min="1" max="16" value="4">
+        <button class="btn btn-primary" id="dlgRunNow" type="button">Запустить программу</button>
+        <span id="runnerStatus" role="status">Проверяю локальный MPI-сервер…</span>
+      </div>
+    </div>
+    <div class="dlg-panel dlg-output-panel" data-panel="output">
+      <div class="dlg-block">
+        <span class="dlg-label">Пример ожидаемого вывода</span>
+        <pre class="expected-output"><code id="dlgOutput"></code></pre>
+      </div>
+      <span class="dlg-label">Результат реального запуска</span>
+      <pre class="dlg-term"><code id="dlgActualOutput">Откройте вкладку «Ввод» и нажмите «Запустить программу».</code></pre>
+    </div>
+  </div>
+
+  <div class="dlg-foot">
+    <p class="dlg-note" id="dlgNote"></p>
+    <button class="copy-btn" id="copyCode" type="button">Копировать код</button>
+  </div>
+</dialog>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

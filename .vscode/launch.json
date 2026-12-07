@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "MPI: запуск N процессов (терминал)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe",
+            "args": [
+                "-n",
+                "${input:np}",
+                "${fileBasenameNoExtension}.exe"
+            ],
+            "cwd": "${fileDirname}",
+            "noDebug": true,
+            "console": "integratedTerminal",
+            "preLaunchTask": "MPI C++: собрать активный файл (mpicxx)"
+        },
+        {
+            "name": "MPI: отладка одного процесса",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${fileBasenameNoExtension}.exe",
+            "cwd": "${fileDirname}",
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\msys64\\mingw64\\bin\\gdb.exe",
+            "preLaunchTask": "MPI C++: собрать активный файл (mpicxx)",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "np",
+            "type": "promptString",
+            "description": "Число процессов MPI (например, 4)",
+            "default": "4"
+        }
+    ]
+}
