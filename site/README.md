@@ -32,9 +32,10 @@
    командой `python --version`.
 2. [MS-MPI Runtime от Microsoft](https://www.microsoft.com/download/details.aspx?id=105289) —
    на странице загрузите `msmpisetup.exe`. Он устанавливает `mpiexec` и службу
-   запуска. В административном PowerShell запустите службу один раз:
-   `Start-Service msmpilaunchsvc`, затем включите автозапуск:
-   `Set-Service msmpilaunchsvc -StartupType Automatic`.
+   запуска. Если запуск MPI выдаёт ошибку службы, откройте PowerShell от имени
+   администратора и один раз выполните `Start-Service msmpilaunchsvc`, затем
+   `Set-Service msmpilaunchsvc -StartupType Automatic`. Если служба уже работает,
+   эти команды повторять не нужно.
 
 Чтобы пересобирать `.cpp`, дополнительно установите
 [MSYS2](https://www.msys2.org/), откройте среду MINGW64 (она соответствует настройкам VS Code проекта) и выполните:
@@ -44,9 +45,13 @@ pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-msmpi
 ```
 
 Пакет [`mingw-w64-x86_64-msmpi`](https://packages.msys2.org/packages/mingw-w64-x86_64-msmpi)
-добавляет команду `mpicxx`. В PowerShell перед запуском `build_all.cmd` добавьте
-`C:\msys64\mingw64\bin` в PATH текущего окна. MSYS2 не требуется, чтобы только
-открыть сайт и запустить приложенные готовые программы.
+добавляет команду `mpicxx`. В обычном PowerShell перед ручной сборкой добавьте
+`C:\msys64\mingw64\bin` в PATH текущего окна, затем из корня проекта выполните
+`build_all.cmd`. Это временно меняет PATH только в открытом окне PowerShell.
+Пересборка нужна, если `.exe` отсутствуют или вы редактировали исходники; в остальных
+случаях её можно пропустить. MSYS2 не требуется, чтобы открыть сайт и запустить
+приложенные готовые программы. В VS Code задача сборки активного файла уже указывает
+на `C:\msys64\mingw64\bin\mpicxx.exe` напрямую.
 
 Скрипты и стили подключены относительными путями, поэтому папку `site`
 можно копировать целиком (но ссылки на `../Задания_MPI_практикум.docx`

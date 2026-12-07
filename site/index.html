@@ -91,8 +91,8 @@
         <article class="step download-card">
           <span class="step-num">B</span>
           <h3>MS-MPI Runtime — чтобы запускать MPI-процессы</h3>
-          <p>На <a href="https://www.microsoft.com/download/details.aspx?id=105289" target="_blank" rel="noreferrer">официальной странице Microsoft MS-MPI</a> скачайте и установите <code>msmpisetup.exe</code>. Он устанавливает <code>mpiexec</code> и службу запуска.</p>
-          <p class="hint">Для уже собранных файлов проекта этого достаточно. Файл SDK с этой страницы отдельно скачивать не нужно.</p>
+          <p>На <a href="https://www.microsoft.com/download/details.aspx?id=105289" target="_blank" rel="noreferrer">официальной странице Microsoft MS-MPI</a> скачайте и установите <code>msmpisetup.exe</code>. Он нужен для запуска готовых MPI-программ через <code>mpiexec</code>.</p>
+          <p class="hint">Для запуска уже собранных файлов проекта этого достаточно. Файл SDK отдельно скачивать не нужно. Команды для службы ниже выполняются только один раз, если Windows сообщает, что служба остановлена.</p>
         </article>
 
         <article class="step download-card">
@@ -100,7 +100,7 @@
           <h3>MSYS2 — только если нужно пересобрать код</h3>
           <p>Скачайте <a href="https://www.msys2.org/" target="_blank" rel="noreferrer">официальный установщик MSYS2</a>, установите в <code>C:\msys64</code> и откройте терминал <b>MSYS2 MINGW64</b>, как настроено в VS Code этого проекта. Выполните:</p>
           <pre class="snippet"><code>pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-msmpi</code></pre>
-          <p class="hint">Пакет <a href="https://packages.msys2.org/packages/mingw-w64-x86_64-msmpi" target="_blank" rel="noreferrer">MS-MPI для MSYS2 MINGW64</a> добавляет компилятор-обёртку <code>mpicxx</code>. Для запуска сайта и готовых `.exe` MSYS2 не требуется.</p>
+          <p class="hint">Пакет <a href="https://packages.msys2.org/packages/mingw-w64-x86_64-msmpi" target="_blank" rel="noreferrer">MS-MPI для MSYS2 MINGW64</a> добавляет <code>mpicxx</code>. Для запуска сайта и готовых `.exe` MSYS2 не требуется.</p>
         </article>
       </div>
 
@@ -114,7 +114,7 @@
 Set-Service msmpilaunchsvc -StartupType Automatic
 $env:Path = "C:\msys64\mingw64\bin;$env:Path"
 .\build_all.cmd</code></pre>
-          <p class="hint">Первые две команды выполните в PowerShell от имени администратора. Сборку запускайте в обычном PowerShell после установки MSYS2.</p>
+          <p class="hint">Команды службы нужны только при ошибке запуска и выполняются один раз в PowerShell от имени администратора. PATH и сборку выполняйте в обычном PowerShell. Если `.exe` уже собраны и исходники не менялись, этот шаг сборки пропустите.</p>
         </article>
 
         <article class="step">
