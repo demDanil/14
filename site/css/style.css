@@ -411,6 +411,7 @@ img { max-width: 100%; }
 .execute-controls input { width: 76px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
 .execute-controls .btn { border: 0; cursor: pointer; }
 #runnerStatus { color: var(--muted); font-size: 12px; }
+#dlgProcessHint { margin: 8px 0 0; color: var(--muted); font-size: 12.5px; }
 #runnerStatus[data-ready="true"] { color: #16804a; }
 #runnerStatus[data-ready="false"] { color: #a45b12; }
 .dlg-output-panel .dlg-term { white-space: pre-wrap; min-height: 90px; }

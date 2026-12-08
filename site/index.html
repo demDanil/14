@@ -293,11 +293,12 @@ mpirun --oversubscribe -np 4 ./1M/mpibegin3
       <label class="dlg-label" for="dlgExecInput">Данные для запуска (можно изменить)</label>
       <textarea id="dlgExecInput" spellcheck="false" aria-label="Данные для запуска MPI"></textarea>
       <div class="execute-controls">
-        <label for="dlgProcesses">Процессы</label>
+        <label for="dlgProcesses">Число процессов</label>
         <input id="dlgProcesses" type="number" min="1" max="16" value="4">
         <button class="btn btn-primary" id="dlgRunNow" type="button">Запустить программу</button>
         <span id="runnerStatus" role="status">Проверяю локальный MPI-сервер…</span>
       </div>
+      <p class="process-hint" id="dlgProcessHint"></p>
     </div>
     <div class="dlg-panel dlg-output-panel" data-panel="output">
       <div class="dlg-block">

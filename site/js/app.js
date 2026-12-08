@@ -8,6 +8,19 @@ const MODULES = {
   5: 'Виртуальные топологии',
 };
 
+const PROCESS_RULES = {
+  24: { valid: k => k >= 2 && k % 2 === 0, text: 'Только чётное число: 2, 4, 6, …, 16. Для каждого процесса N должно быть от 1 до 4.' },
+  84: { valid: k => k >= 2, text: 'Нужно не менее 2 процессов; во вводе N должно быть от 2 до K.' },
+  88: { valid: k => k >= 6 && k % 3 === 0, text: 'K = 3N, N > 1: допустимы 6, 9, 12 или 15 процессов.' },
+  90: { valid: k => k === 8 || k === 12, text: 'Допустимы только 8 или 12 процессов.' },
+  94: { valid: k => k >= 1, text: 'Во вводе M и N должны быть положительными, а M × N — не больше K.' },
+  96: { valid: k => k >= 4 && k % 2 === 0, text: 'K = 2N, N > 1: допустимо чётное число от 4 до 16.' },
+  100: { valid: k => [7, 10, 13].includes(k), text: 'K = 3N + 1, 1 < N < 5: допустимы только 7, 10 или 13 процессов.' },
+  77: { valid: k => k >= 1, text: 'Для каждого процесса укажите N = 0 или N = 1; число A вводится только при N = 1.' },
+  78: { valid: k => k >= 1, text: 'Для каждого процесса укажите N = 0 или N = 1; число A вводится только при N = 1.' },
+  80: { valid: k => k >= 1, text: 'Для каждого процесса N должно быть равно 1 или 2; затем укажите целое A.' },
+};
+
 const state = { module: 0, query: '' };
 const byNumber = new Map(MPI_TASKS.map(t => [t.n, t]));
 
@@ -28,6 +41,7 @@ const dlgOut = document.getElementById('dlgOut');
 const dlgDownload = document.getElementById('dlgDownload');
 const dlgExecInput = document.getElementById('dlgExecInput');
 const dlgProcesses = document.getElementById('dlgProcesses');
+const dlgProcessHint = document.getElementById('dlgProcessHint');
 const dlgRunNow = document.getElementById('dlgRunNow');
 const dlgActualOutput = document.getElementById('dlgActualOutput');
 const runnerStatus = document.getElementById('runnerStatus');
@@ -213,6 +227,9 @@ function openTask(n, trigger, tab = 'task') {
   dlgOutput.textContent = t.output;
   dlgExecInput.value = t.input;
   dlgProcesses.value = t.np;
+  const processRule = PROCESS_RULES[t.n];
+  dlgProcessHint.textContent = `Рекомендуемое число процессов: ${t.np} (как в примере). ` +
+    (processRule ? processRule.text : 'В программе нет отдельного ограничения на K; используйте от 1 до 16 процессов и укажите нужные входные данные по условию.');
   dlgActualOutput.textContent = 'Откройте вкладку «Ввод» и нажмите «Запустить программу».';
   dlgNote.textContent = t.note
     ? t.note
@@ -310,6 +327,12 @@ dlgRunNow.addEventListener('click', async () => {
   const processes = Number(dlgProcesses.value);
   if (!Number.isInteger(processes) || processes < 1 || processes > 16) {
     dlgActualOutput.textContent = 'Укажите от 1 до 16 процессов.';
+    setTab('output');
+    return;
+  }
+  const processRule = PROCESS_RULES[currentTask.n];
+  if (processRule && !processRule.valid(processes)) {
+    dlgActualOutput.textContent = `Число процессов не подходит для MPIBegin${currentTask.n}. ${processRule.text}`;
     setTab('output');
     return;
   }

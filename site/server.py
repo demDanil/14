@@ -19,6 +19,14 @@ TASK_MODULE = {
     31: "4M", 35: "4M", 39: "4M", 42: "4M", 44: "4M", 45: "4M", 71: "4M", 74: "4M", 77: "4M", 78: "4M", 80: "4M",
     84: "5M", 88: "5M", 90: "5M", 94: "5M", 96: "5M", 100: "5M",
 }
+PROCESS_RULES = {
+    24: (lambda k: k >= 2 and k % 2 == 0, "Для задания 24 допустимо только чётное число процессов от 2 до 16."),
+    84: (lambda k: k >= 2, "Для задания 84 нужно не менее 2 процессов."),
+    88: (lambda k: k >= 6 and k % 3 == 0, "Для задания 88 допустимы 6, 9, 12 или 15 процессов (K = 3N, N > 1)."),
+    90: (lambda k: k in (8, 12), "Для задания 90 допустимы только 8 или 12 процессов."),
+    96: (lambda k: k >= 4 and k % 2 == 0, "Для задания 96 допустимо чётное число процессов от 4 до 16 (K = 2N, N > 1)."),
+    100: (lambda k: k in (7, 10, 13), "Для задания 100 допустимы только 7, 10 или 13 процессов (K = 3N + 1, 1 < N < 5)."),
+}
 
 
 def launcher() -> str | None:
@@ -69,6 +77,9 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("Это задание не входит в вариант 14.")
             if not 1 <= processes <= 16:
                 raise ValueError("Количество процессов должно быть от 1 до 16.")
+            rule = PROCESS_RULES.get(task)
+            if rule and not rule[0](processes):
+                raise ValueError(rule[1])
             if not isinstance(input_text, str) or len(input_text) > 12_000:
                 raise ValueError("Проверьте входные данные (максимум 12 КБ).")
             command = launcher()
